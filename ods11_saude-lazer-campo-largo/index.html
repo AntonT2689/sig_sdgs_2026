@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ODS 11 em Campo Largo</title>
+<meta name="description" content="Três mapas sobre o ODS 11 em Campo Largo (PR), feitos no QGIS, e o processo por trás de cada um: densidade demográfica, acesso à saúde e acesso ao lazer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&family=Overpass+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="rail" id="rail" aria-label="Capítulos">
+  <a href="#mapa-1" data-chap="1"><i></i><span>Densidade</span></a>
+  <a href="#mapa-2" data-chap="2"><i></i><span>Saúde</span></a>
+  <a href="#mapa-3" data-chap="3"><i></i><span>Lazer</span></a>
+  <a href="#teste" data-chap="4"><i></i><span>Teste você</span></a>
+  <a href="#mapas" data-chap="5"><i></i><span>Mapas finais</span></a>
+</nav>
+
+<header class="hero" id="hero">
+  <div class="hero-txt">
+    <p class="kicker">ODS 11 · Cidades e comunidades sustentáveis · feito no QGIS</p>
+    <h1>Três mapas de Campo Largo, camada por camada</h1>
+    <p class="lead">Na mancha urbana da sede de Campo Largo (PR) vivem 93.371 pessoas. Estes três mapas, feitos no QGIS, mostram onde elas moram e a que distância estão de uma unidade de saúde e de uma área de lazer. Role a página para ver cada ferramenta em ação.</p>
+    <div class="chips">
+      <a href="#mapa-1" class="chip c1"><b data-count="1224">0</b><span>hab./km² em média</span><em>Mapa 1 · Densidade</em></a>
+      <a href="#mapa-2" class="chip c2"><b data-count="56.0" data-dec="1" data-suffix="%">0</b><span>a até 1 km de saúde</span><em>Mapa 2 · Saúde</em></a>
+      <a href="#mapa-3" class="chip c3"><b data-count="21.8" data-dec="1" data-suffix="%">0</b><span>a até 800 m de lazer</span><em>Mapa 3 · Lazer</em></a>
+    </div>
+  </div>
+  <div class="stack" id="stack" aria-label="As camadas do projeto QGIS: vias do OSM, setores do IBGE, buffers e resultado">
+    <figure class="layer" style="--i:0"><img src="img/capa-vias.svg" alt=""><figcaption>Vias · OSM</figcaption></figure>
+    <figure class="layer" style="--i:1"><img src="img/capa-densidade.svg" alt=""><figcaption>Setores · IBGE 2022</figcaption></figure>
+    <figure class="layer" style="--i:2"><img src="img/capa-buffers.svg" alt=""><figcaption>Buffer · saúde</figcaption></figure>
+    <figure class="layer" style="--i:3"><img src="img/capa-lazer.svg" alt=""><figcaption>Resultado · lazer</figcaption></figure>
+  </div>
+  <a class="scrollcue" href="#mapa-1">Rolar para começar</a>
+</header>
+
+<main class="scrolly">
+  <div class="map-wrap">
+    <div id="map" role="img" aria-label="Mapa interativo da área urbana de Campo Largo"></div>
+    <div class="hud off"><span id="hud-chap"></span><b id="hud-step"></b></div>
+    <div class="legend" id="legend" aria-live="polite"></div>
+    <div class="tip" id="tip" hidden></div>
+  </div>
+
+  <div class="steps">
+    <!-- MAPA 1 -->
+    <section class="step chap" id="mapa-1" data-step="c1" data-chap="1">
+      <p class="tag">Mapa 1</p>
+      <h2>Densidade demográfica</h2>
+      <p>Onde a população de Campo Largo se concentra? É a base para os outros dois mapas: um setor vazio longe da saúde importa menos que um setor lotado.</p>
+    </section>
+    <section class="step" data-step="recorte" data-chap="1">
+      <h3>Dados de entrada no QGIS</h3>
+      <p>Adicionei ao projeto a malha de <b>setores censitários do Censo 2022</b> (IBGE), que já traz a população de cada setor (<code>v0001</code>), e o arquivo <code>map.osm</code> exportado do OpenStreetMap, cujo limite é o retângulo rosa.</p>
+      <div class="tools"><span>Adicionar camada vetorial</span><span>Extrair por expressão</span></div>
+      <p class="note">Filtro: <code>"CD_MUN" = '4104204' AND "SITUACAO" = 'Urbana'</code>, que dá 208 setores urbanos.</p>
+    </section>
+    <section class="step" data-step="mancha" data-chap="1">
+      <h3>Só a mancha urbana contínua</h3>
+      <p>Bateias e Ferraria são urbanos, mas ficam longe do centro e esticavam o mapa. Gerei um <b>buffer de 100 m dissolvido</b> dos setores da sede, separei as partes e fiquei só com a <b>maior</b>.</p>
+      <div class="tools"><span>Buffer (dissolver)</span><span>Multipartes para partes simples</span><span>Calculadora de campo: $area</span><span>Extrair por localização</span></div>
+      <ul class="cut">
+        <li><span>Ferraria</span><b>26 setores · 15.878 hab.</b></li>
+        <li><span>Bateias</span><b>10 setores · 3.233 hab.</b></li>
+        <li><span>Núcleos isolados da sede</span><b>16 setores · 8.979 hab.</b></li>
+      </ul>
+      <p>Ficaram <b data-count="155">0</b> setores, <b data-count="93371">0</b> habitantes e <b>76,3 km²</b>.</p>
+    </section>
+    <section class="step" data-step="reproj" data-chap="1">
+      <h3>Reprojeção para medir em metros</h3>
+      <p>O IBGE usa SIRGAS 2000 geográfico e o OSM usa WGS 84, ambos em graus. Reprojetei tudo para <b>SIRGAS 2000 / UTM 22S</b>, que mede em metros, para que área, buffer e distância saiam corretos.</p>
+      <div class="crs"><span>EPSG:4674 · 4326</span><i aria-hidden="true">→</i><span>EPSG:31982</span></div>
+      <div class="tools"><span>Reprojetar camada</span></div>
+    </section>
+    <section class="step scrub" data-step="dens" data-chap="1">
+      <h3>Densidade = população ÷ área</h3>
+      <p>Uma <b>Calculadora de campo</b> cria a coluna <code>dens = "pop" / "AREA_KM2"</code>, e a simbologia <b>Graduado</b> usa classes por quantis aproximados.</p>
+      <div class="tools"><span>Calculadora de campo</span><span>Simbologia: Graduado</span></div>
+      <p>Aqui o mapa fica em 3D: <b>a altura de cada setor cresce com a densidade</b>. A média é de <b>1.224 hab./km²</b>, mas o setor mais denso chega a <b>45.256</b>.</p>
+      <p class="note">Arraste o mapa com o botão direito para girar.</p>
+    </section>
+    <section class="step result" data-step="dens-ok" data-chap="1">
+      <p class="tag">Resultado</p>
+      <button class="thumb" data-img="img/mapa1_densidade.jpg" aria-label="Ampliar o mapa 1"><img src="img/mapa1_densidade.jpg" alt="Mapa 1: densidade demográfica de Campo Largo" loading="lazy"></button>
+      <p>Mapa 1 montado no <b>Gerenciador de layouts</b> do QGIS, em A4.</p>
+    </section>
+
+    <!-- MAPA 2 -->
+    <section class="step chap" id="mapa-2" data-step="c2" data-chap="2">
+      <p class="tag">Mapa 2</p>
+      <h2>Acesso a unidades de saúde</h2>
+      <p>Quanto cada morador precisa andar até a clínica ou o hospital mais próximo?</p>
+    </section>
+    <section class="step" data-step="saude" data-chap="2">
+      <h3>Unidades de saúde do OSM</h3>
+      <p>Das camadas de pontos e multipolígonos do <code>map.osm</code>, extraí <code>amenity=clinic</code> e <code>amenity=hospital</code>. Os polígonos viraram pontos e as duas camadas foram mescladas.</p>
+      <div class="tools"><span>Extrair por expressão</span><span>Ponto na superfície</span><span>Mesclar camadas vetoriais</span></div>
+      <p>Resultado: <b>17 unidades</b>, contando as do recorte inteiro para os setores da borda não ficarem sem vizinho.</p>
+    </section>
+    <section class="step scrub" data-step="bufsaude" data-chap="2">
+      <h3>Buffer: role para aumentar o raio</h3>
+      <p>O buffer desenha a área a até uma certa distância de cada unidade. Role devagar e veja o raio crescer, com os setores cobertos ficando verdes.</p>
+      <div class="live"><div><b data-live="r">0 m</b><span>raio</span></div><div><b data-live="p">0%</b><span>da população coberta</span></div></div>
+      <div class="tools"><span>Buffer (500, 1.000 e 2.000 m · dissolver)</span></div>
+    </section>
+    <section class="step scrub" data-step="raios" data-chap="2">
+      <h3>Distância ao hub mais próximo</h3>
+      <p>Para dar uma classe a cada setor, gerei os <b>centroides</b> e usei <b>Distância ao hub mais próximo</b>: cada centroide é ligado à unidade mais próxima e ganha a distância em metros (<code>HubDist</code>).</p>
+      <div class="tools"><span>Centroides</span><span>Distância ao hub mais próximo (pontos)</span><span>Unir atributos pelo valor do campo</span></div>
+      <p class="note">É distância em linha reta (euclidiana), e não pela rede de ruas.</p>
+    </section>
+    <section class="step scrub" data-step="clsaude" data-chap="2">
+      <h3>Classes e população</h3>
+      <p>Uma expressão <code>CASE WHEN "d_saude" &lt;= 500 …</code> põe cada setor numa faixa. No mapa, <b>a altura é a população do setor</b>: colunas altas e vermelhas são muita gente longe.</p>
+      <div class="bars" data-key="saude"></div>
+      <p><b>56,0%</b> mora a até 1 km de uma unidade, e <b>5,1%</b> está a mais de 2 km.</p>
+    </section>
+    <section class="step result" data-step="saude-ok" data-chap="2">
+      <p class="tag">Resultado</p>
+      <button class="thumb" data-img="img/mapa2_acesso_saude.jpg" aria-label="Ampliar o mapa 2"><img src="img/mapa2_acesso_saude.jpg" alt="Mapa 2: acesso a unidades de saúde" loading="lazy"></button>
+      <p>Mapa 2, simbologia <b>Categorizado</b>, com os buffers de 500 m e 1 km.</p>
+    </section>
+
+    <!-- MAPA 3 -->
+    <section class="step chap" id="mapa-3" data-step="c3" data-chap="3">
+      <p class="tag">Mapa 3</p>
+      <h2>Acesso a áreas verdes e de lazer</h2>
+      <p>O mesmo modelo, outro equipamento: há uma praça, um parque ou uma quadra perto de casa?</p>
+    </section>
+    <section class="step scrub" data-step="lazer" data-chap="3">
+      <h3>32 equipamentos, raios menores</h3>
+      <p>Extraí <code>leisure</code> = park, playground, pitch, sports_centre e stadium. Os raios são de <b>400, 800 e 1.600 m</b>, porque lazer de bairro se acessa a pé. Role para crescer o buffer.</p>
+      <div class="live"><div><b data-live="r">0 m</b><span>raio</span></div><div><b data-live="p">0%</b><span>da população coberta</span></div></div>
+      <div class="tools"><span>Extrair por expressão</span><span>Buffer (400, 800 e 1.600 m)</span></div>
+    </section>
+    <section class="step scrub" data-step="raioslazer" data-chap="3">
+      <h3>Tudo converge para o centro</h3>
+      <p>Com a mesma <b>Distância ao hub mais próximo</b>, as linhas mostram o problema: quase todos os equipamentos mapeados estão no centro.</p>
+      <div class="tools"><span>Distância ao hub mais próximo (pontos)</span></div>
+    </section>
+    <section class="step scrub" data-step="cllazer" data-chap="3">
+      <h3>Classes e população</h3>
+      <div class="bars" data-key="lazer"></div>
+      <p>Só <b>21,8%</b> mora a até 800 m de um equipamento de lazer, e <b>51,0%</b> está a mais de 1,6 km. As colunas vermelhas dominam a cidade.</p>
+      <p class="note">Parte desse vazio pode ser falta de mapeamento no OSM, e não falta de praça.</p>
+    </section>
+    <section class="step result" data-step="lazer-ok" data-chap="3">
+      <p class="tag">Resultado</p>
+      <button class="thumb" data-img="img/mapa3_acesso_lazer.jpg" aria-label="Ampliar o mapa 3"><img src="img/mapa3_acesso_lazer.jpg" alt="Mapa 3: acesso a áreas verdes e de lazer" loading="lazy"></button>
+      <p>Mapa 3, com os buffers de 400 e 800 m.</p>
+    </section>
+  </div>
+</main>
+
+<section class="lab" id="teste">
+  <div class="lab-panel">
+    <p class="kicker">Teste você mesmo</p>
+    <h2>E se o raio fosse outro?</h2>
+    <p>Escolha o equipamento e arraste o raio. O mapa recalcula na hora quem fica coberto, usando as mesmas distâncias calculadas no QGIS. Passe o mouse num setor para ver a linha até o equipamento mais próximo.</p>
+    <div class="seg" role="radiogroup" aria-label="Equipamento">
+      <button role="radio" aria-checked="true" data-mode="saude">Saúde</button>
+      <button role="radio" aria-checked="false" data-mode="lazer">Lazer</button>
+    </div>
+    <label class="range" for="raio"><span>Raio de caminhada</span><output id="raio-out">1.000 m</output></label>
+    <input type="range" id="raio" min="100" max="3000" step="50" value="1000">
+    <div class="ticks"><span>100 m</span><span>5 min a pé ≈ 400 m</span><span>3 km</span></div>
+    <div class="big"><b id="lab-pct">0%</b><span id="lab-txt">da população fica dentro do raio</span></div>
+    <div class="meter"><i id="lab-bar"></i></div>
+    <label class="check"><input type="checkbox" id="lab-3d" checked> Mostrar população em 3D</label>
+  </div>
+  <div class="lab-map"><div id="labmap" aria-label="Mapa interativo de cobertura por raio"></div><div class="tip" id="labtip" hidden></div></div>
+</section>
+
+<section class="gallery" id="mapas">
+  <div class="g-head">
+    <p class="kicker">Saída do trabalho · QGIS</p>
+    <h2>Os três mapas finais</h2>
+    <p>Layouts A4 exportados do QGIS em SIRGAS 2000 / UTM 22S. Clique para ampliar ou baixe o PDF.</p>
+  </div>
+  <div class="g-row">
+    <figure class="sheet c1"><button class="thumb" data-img="img/mapa1_densidade.jpg" aria-label="Ampliar o mapa 1"><img src="img/mapa1_densidade.jpg" alt="Mapa 1: densidade demográfica" loading="lazy"></button>
+      <figcaption><b>Mapa 1 · Densidade demográfica</b><span>Simbologia graduada por quantis.</span><a href="Mapa1_densidade_demografica_A4.pdf">Baixar PDF</a></figcaption></figure>
+    <figure class="sheet c2"><button class="thumb" data-img="img/mapa2_acesso_saude.jpg" aria-label="Ampliar o mapa 2"><img src="img/mapa2_acesso_saude.jpg" alt="Mapa 2: acesso à saúde" loading="lazy"></button>
+      <figcaption><b>Mapa 2 · Acesso à saúde</b><span>Buffers e distância ao hub mais próximo.</span><a href="Mapa2_acesso_saude_A4.pdf">Baixar PDF</a></figcaption></figure>
+    <figure class="sheet c3"><button class="thumb" data-img="img/mapa3_acesso_lazer.jpg" aria-label="Ampliar o mapa 3"><img src="img/mapa3_acesso_lazer.jpg" alt="Mapa 3: acesso ao lazer" loading="lazy"></button>
+      <figcaption><b>Mapa 3 · Acesso ao lazer</b><span>Buffers e distância ao hub mais próximo.</span><a href="Mapa3_acesso_lazer_A4.pdf">Baixar PDF</a></figcaption></figure>
+  </div>
+
+  <h3 class="flow-t">O modelo no QGIS</h3>
+  <ol class="flow">
+    <li><b>Dados</b><span>map.osm · setores IBGE 2022 · malha municipal</span></li>
+    <li><b>Preparação</b><span>Extrair por expressão · Reprojetar camada · Buffer dissolvido</span></li>
+    <li><b>Análise</b><span>Calculadora de campo · Centroides · Distância ao hub mais próximo</span></li>
+    <li><b>Saída</b><span>Simbologia · Gerenciador de layouts · Exportar PDF</span></li>
+  </ol>
+  <details class="limits">
+    <summary>Software, script e limitações</summary>
+    <p><b>Software:</b> QGIS 3.34, com as ferramentas da Caixa de Ferramentas de Processamento e o Gerenciador de layouts. O passo a passo inteiro está no script <code>qgis/ods11_campo_largo.py</code>, que roda no Terminal Python do QGIS e gera as camadas, os layouts e os PDFs. O site usa MapLibre GL para mostrar os resultados do QGIS em 3D.</p>
+    <p><b>Limitações:</b> o OSM é colaborativo, então unidades de saúde e de lazer podem estar subnotificadas. As distâncias são em linha reta, a partir do centroide do setor, e não pela rede de ruas. O estudo cobre a mancha urbana contínua da sede, sem os distritos.</p>
+  </details>
+</section>
+
+<footer class="foot">
+  <p>João Victor Rodrigues Bueno · Trabalho final da disciplina GA222 · UFPR, 2026</p>
+  <p>Fontes: IBGE, Censo Demográfico 2022 e Malha Municipal 2024 · © colaboradores do OpenStreetMap (ODbL)</p>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden><button class="lb-close" aria-label="Fechar">×</button><img alt=""></div>
+
+<script src="vendor/maplibre-gl.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
