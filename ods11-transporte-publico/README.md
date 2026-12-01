@@ -1,24 +1,31 @@
 # 
 
 **Equipe:** Gustavo Raldi
-**ODS:** 11. Tornar as cidades e os assentamentos humanos inclusivos, seguros, resilientes e sustentáveis **Meta relacionada:** 11.2 Até 2030, proporcionar o acesso a sistemas de transporte seguros, acessíveis, sustentáveis e a preço acessível para todos, melhorando a segurança rodoviária por meio da expansão dos transportes públicos, com especial atenção para as necessidades das pessoas em situação de vulnerabilidade, mulheres, crianças, pessoas com deficiência e idosos
-**Área de estudo e período:** Município de Curitiba, por domicílios, pontos de ônibus e áreas de ponderação, dados de 2022 e 2026
-**Mapa 1:** [Acesso a pontos de ônibus](https://labgeolivreufpr.github.io/sig_sdgs_2026/nome-da-pasta/)
-**Mapa 2:** [Oferta e demanda de ônibus](https://labgeolivreufpr.github.io/sig_sdgs_2026/nome-da-pasta/)
-**Mapa 3:** [Frequência de ônibus e renda](https://labgeolivreufpr.github.io/sig_sdgs_2026/nome-da-pasta/)
+
+**ODS:** 11. Tornar as cidades e os assentamentos humanos inclusivos, seguros, resilientes e sustentáveis
+
+**Meta relacionada:** 11.2 Até 2030, proporcionar o acesso a sistemas de transporte seguros, acessíveis, sustentáveis e a preço acessível para todos, melhorando a segurança rodoviária por meio da expansão dos transportes públicos, com especial atenção para as necessidades das pessoas em situação de vulnerabilidade, mulheres, crianças, pessoas com deficiência e idosos
+
+**Área de estudo e período:** Município de Curitiba (domicílios, pontos de ônibus e áreas de ponderação), dados de 2022 e 2026
+
+**Mapa 1:** [Acesso a pontos de ônibus](https://labgeolivreufpr.github.io/sig_sdgs_2026/nome-da-pasta/ods11-transporte-publico/acesso-pontos)
+
+**Mapa 2:** [Oferta e demanda de ônibus](https://labgeolivreufpr.github.io/sig_sdgs_2026/nome-da-pasta/ods11-transporte-publico/oferta-demanda)
+
+**Mapa 3:** [Frequência de ônibus e renda](https://labgeolivreufpr.github.io/sig_sdgs_2026/nome-da-pasta/ods11-transporte-publico/frequencia-renda)
 
 ## Pergunta e ligação com o ODS
 
-As análises espaciais tiveram o objetivo de espacializar o acesso ao transporte público, seus problemas de oferta e relações com a vulnerabilidade da população. Para atingir a meta 11.2, é necessário identificar para onde é necessário expandir o sistema. Cada um dos mapas explora essa problemática de uma perspectiva diferente.
+As análises espaciais tiveram como objetivo espacializar o acesso ao transporte público, seus problemas de oferta e relações com a vulnerabilidade da população. Para atingir a meta 11.2, é necessário identificar para onde é necessário expandir o sistema. Cada um dos mapas explora essa problemática de uma perspectiva diferente.
 
 ## Dados
 
-| Camada ou tabela | Fonte ou link | Ano ou data de extração | Uso na análise |
+| Camada ou tabela | Fonte ou link | Data de extração | Uso na análise |
 | --- | --- | --- | --- |
 | Malha viária | [OpenStreetMap](https://www.openstreetmap.org) | novembro de 2026 | Base de cálculo de rotas entre domicílios e pontos de ônibus |
 | Linhas, horários e pontos de ônibus | [URBS](https://dadosabertos.c3sl.ufpr.br/curitibaurbs/) | outubro de 2026 | Localização de pontos de parada e informações de linhas de ônibus |
-| Endereços de domicílios | [IBGE](https://www.ibge.gov.br/estatisticas/sociais/populacao/22827-censo-demografico-2022.html?edicao=40121) | 2022 | Localização de domicílios para estimativas |
-| Dados de renda e deslocamentos para trabalho | [IBGE](https://www.ibge.gov.br/estatisticas/sociais/populacao/22827-censo-demografico-2022.html?edicao=47840) | 2022 | Dados de área de ponderação para estimativa de renda e quantidade de usuários |
+| Endereços de domicílios | [IBGE](https://www.ibge.gov.br/estatisticas/sociais/populacao/22827-censo-demografico-2022.html?edicao=40121) | agosto de 2022 | Localização de domicílios para estimativas de distância e alocação |
+| Renda e deslocamentos para trabalho | [IBGE](https://www.ibge.gov.br/estatisticas/sociais/populacao/22827-censo-demografico-2022.html?edicao=47840) | agosto de 2022 | Dados em área de ponderação para estimativa de renda e quantidade de usuários |
 
 ## Métodos e resultados
 
@@ -43,17 +50,20 @@ Todas as análises são estimativas com base no nível de detalhe dos dados (agr
 
 ## Produtos e créditos
 
-Mapas interativos, produzidos no QGIS e exportados pelo plugin Map to HTML: [1](), [2](), [3]()
-Mapas em A4: [1](), [2](), [3]()
+Mapas interativos: [1](https://labgeolivreufpr.github.io/sig_sdgs_2026/nome-da-pasta/ods11-transporte-publico/acesso-pontos), [2](https://labgeolivreufpr.github.io/sig_sdgs_2026/nome-da-pasta/ods11-transporte-publico/oferta-demanda), [3](https://labgeolivreufpr.github.io/sig_sdgs_2026/nome-da-pasta/ods11-transporte-publico/frequencia-renda)
 
-Programas:
+Mapas em A4: [1](https://github.com/LabgeolivreUFPR/sig_sdgs_2026/blob/main/ods11-transporte-publico/A4-acesso-pontos.pdf), [2](https://github.com/LabgeolivreUFPR/sig_sdgs_2026/blob/main/ods11-transporte-publico/A4-oferta-demanda.pdf), [3](https://github.com/LabgeolivreUFPR/sig_sdgs_2026/blob/main/ods11-transporte-publico/A4-frequencia-renda.pdf)
+
 Mapas produzidos no [QGIS 3](https://qgis.org/)
+
 e exportados pelo plugin [Map to HTML](https://plugins.qgis.org/plugins/facility_app_generator/)
+
 Dados tabulares editados no [LibreOffice Calc](https://www.libreoffice.org/)
 
-
-Dados:
 [Contribuidores do OpenStreetMap. 2026.](https://www.openstreetmap.org)
+
 [IBGE. Censo Demográfico 2022: Cadastro Nacional de Endereços para Fins Estatísticos. Rio de Janeiro: IBGE, 2024.](https://www.ibge.gov.br/estatisticas/sociais/populacao/22827-censo-demografico-2022.html?edicao=40121)
+
 [IBGE. Censo Demográfico 2022: Resultados Gerais da Amostra por áreas de ponderação. Rio de Janeiro: IBGE, 2026.](https://www.ibge.gov.br/estatisticas/sociais/populacao/22827-censo-demografico-2022.html?edicao=47840)
+
 [URBS. Dados abertos do transporte coletivo de Curitiba. 2026.](https://dadosabertos.c3sl.ufpr.br/curitibaurbs/)
